@@ -1,0 +1,344 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>نور الجمعة | نور يملأ قلبك</title>
+<link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Cairo:wght@400;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{
+--pink:#d98da9;--pink2:#f8e5ed;--gold:#c49b55;
+--dark:#463541;--cream:#fffaf7;--white:#fff;
+}
+*{box-sizing:border-box}
+body{
+margin:0;background:var(--cream);color:var(--dark);
+font-family:'Cairo',sans-serif;line-height:1.9;
+}
+header{
+text-align:center;padding:48px 15px 35px;
+background:linear-gradient(135deg,#f8e5ed,#fff9f3,#f4e6ee);
+border-bottom:2px solid #ead3dc;
+position:relative;overflow:hidden;
+}
+header:before,header:after{
+content:"✿";position:absolute;color:#dba7ba;
+font-size:75px;opacity:.25;
+}
+header:before{right:15px;top:5px}
+header:after{left:15px;bottom:0}
+.logo{font-size:42px;color:#9f607b;font-weight:800}
+.subtitle{color:#927b84}
+.bismillah{
+font-family:'Amiri',serif;font-size:27px;color:#a77b42;
+margin-top:12px
+}
+nav{
+display:flex;justify-content:center;flex-wrap:wrap;
+gap:9px;padding:16px 10px;background:white;
+position:sticky;top:0;z-index:5;
+box-shadow:0 3px 15px #0000000a
+}
+nav button,.btn{
+border:0;border-radius:30px;padding:10px 17px;
+background:#f6e5ec;color:#88566c;
+font-family:inherit;font-weight:700;cursor:pointer;
+transition:.2s
+}
+nav button:hover,.btn:hover{background:var(--pink);color:white}
+.container{max-width:950px;margin:auto;padding:22px 15px}
+.section{
+background:white;border:1px solid #f0dce4;
+border-radius:22px;padding:23px;margin:20px 0;
+box-shadow:0 7px 25px #9f607b0b
+}
+h2{color:#a66a83;margin-top:0}
+h2:after{content:" ✿";color:#c49b55}
+.hero{text-align:center;padding:25px 10px}
+.hero h2{font-size:27px}
+.hero p{color:#8c7b82}
+.cards{
+display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));
+gap:12px;margin-top:20px
+}
+.card{
+background:#fff8fb;border:1px solid #f1dce5;
+padding:17px;border-radius:17px;text-align:center;
+cursor:pointer;color:#895a70;font-weight:bold
+}
+.card span{display:block;font-size:27px}
+.card:hover{background:#f8e5ed;transform:translateY(-2px)}
+#quranText{
+font-family:'Amiri',serif;font-size:25px;line-height:2.25;
+text-align:justify;color:#40343a
+}
+.ayah{display:inline}
+.ayah-num{
+display:inline-flex;align-items:center;justify-content:center;
+width:29px;height:29px;border:1px solid var(--gold);
+border-radius:50%;font-size:15px;color:#a47b3f;
+margin:0 5px
+}
+.controls{display:flex;gap:8px;flex-wrap:wrap;margin:12px 0}
+input,select{
+padding:11px;border:1px solid #e7cbd7;border-radius:12px;
+font-family:inherit;background:#fffafd;color:var(--dark)
+}
+.dua{
+padding:17px;margin:12px 0;border-radius:15px;
+background:#fff8fb;border-right:4px solid #d99ab2;
+font-family:'Amiri',serif;font-size:23px
+}
+.dua small{display:block;font-family:'Cairo',sans-serif;
+color:#a17c8b;font-size:12px;margin-top:7px}
+.counter{
+font-size:65px;color:#a86c85;font-weight:bold;
+text-align:center;margin:15px
+}
+.big-button{
+display:block;margin:15px auto;width:150px;height:150px;
+border-radius:50%;border:8px solid #f2dbe5;
+background:linear-gradient(145deg,#e7aec3,#c57f9d);
+color:white;font-size:24px;font-family:inherit;
+cursor:pointer;box-shadow:0 7px 20px #c57f9d44
+}
+.big-button:active{transform:scale(.96)}
+footer{text-align:center;padding:30px;color:#a18491}
+.hidden{display:none}
+.note{background:#fff8e9;padding:12px;border-radius:12px;color:#866c43}
+#status{color:#98778a;font-size:14px}
+@media(max-width:600px){
+.logo{font-size:34px}
+.section{padding:17px}
+#quranText{font-size:22px}
+nav button{font-size:12px;padding:8px 12px}
+}
+</style>
+</head>
+<body>
+
+<header>
+<div class="logo">🌙 نور الجمعة</div>
+<div class="subtitle">نورٌ لقلبك... وطمأنينةٌ لروحك</div>
+<div class="bismillah">بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ</div>
+</header>
+
+<nav>
+<button onclick="show('home')">الرئيسية</button>
+<button onclick="show('quran')">سورة الكهف</button>
+<button onclick="show('duas')">الأدعية</button>
+<button onclick="show('tasbeeh')">السبحة</button>
+<button onclick="show('azkar')">الأذكار</button>
+</nav>
+
+<main class="container">
+
+<div id="home" class="section hero">
+<h2>أهلاً بك في نور الجمعة 🌸</h2>
+<p>اجعل لسانك رطباً بذكر الله، واجعل القرآن ربيع قلبك.</p>
+<div class="cards">
+  <div class="card" onclick="show('quran')"><span>📖</span>سورة الكهف</div>
+  <div class="card" onclick="show('duas')"><span>🤲</span>50 دعاء</div>
+  <div class="card" onclick="show('tasbeeh')"><span>📿</span>السبحة الإلكترونية</div>
+  <div class="card" onclick="show('azkar')"><span>☀️</span>الأذكار</div>
+</div>
+<div class="section" style="background:#fff8fb">
+  <div class="bismillah">﴿ أَلَا بِذِكْرِ اللَّهِ تَطْمَئِنُّ الْقُلُوبُ ﴾</div>
+  <small>سورة الرعد: 28</small>
+</div>
+</div>
+
+<div id="quran" class="section hidden">
+<h2>📖 سورة الكهف</h2>
+<p>قراءة سورة الكهف كاملة بالرسم العثماني</p>
+<div class="note">يتم جلب نص القرآن من واجهة القرآن الكريم. لن يتم عرض السورة باعتبارها كاملة إلا بعد التأكد من تحميل الآيات الـ110.</div>
+<div class="controls">
+  <button class="btn" onclick="changeFont(2)">تكبير الخط +</button>
+  <button class="btn" onclick="changeFont(-2)">تصغير الخط −</button>
+  <button class="btn" onclick="loadQuran()">إعادة التحميل</button>
+</div>
+<p id="status">جاري تحميل سورة الكهف...</p>
+<div id="quranText"></div>
+</div>
+
+<div id="duas" class="section hidden">
+<h2>🤲 خمسون دعاء</h2>
+<p>أدعية طيبة للخير والرزق والستر والطمأنينة.</p>
+<div class="controls">
+  <input id="duaSearch" placeholder="ابحث في الأدعية..." oninput="filterDuas()">
+</div>
+<div id="duaList"></div>
+</div>
+
+<div id="tasbeeh" class="section hidden">
+<h2>📿 السبحة الإلكترونية</h2>
+<p style="text-align:center">سَبِّحِ اللهَ واذكره في كل وقت</p>
+<div class="counter" id="count">0</div>
+<button class="big-button" onclick="increment()">سَبِّحْ</button>
+<div style="text-align:center">
+  <button class="btn" onclick="resetCount()">تصفير العداد</button>
+  <button class="btn" onclick="setDhikr('سبحان الله')">سبحان الله</button>
+  <button class="btn" onclick="setDhikr('الحمد لله')">الحمد لله</button>
+  <button class="btn" onclick="setDhikr('الله أكبر')">الله أكبر</button>
+  <button class="btn" onclick="setDhikr('أستغفر الله')">أستغفر الله</button>
+</div>
+<h3 id="dhikr" style="text-align:center;color:#a66a83">سبحان الله</h3>
+</div>
+
+<div id="azkar" class="section hidden">
+<h2>☀️ أذكار مختارة</h2>
+<div class="dua">سُبْحَانَ اللَّهِ وَبِحَمْدِهِ <small>ذكر عظيم</small></div>
+<div class="dua">أَسْتَغْفِرُ اللَّهَ وَأَتُوبُ إِلَيْهِ <small>الاستغفار</small></div>
+<div class="dua">لَا إِلَهَ إِلَّا اللَّهُ وَحْدَهُ لَا شَرِيكَ لَهُ، لَهُ الْمُلْكُ وَلَهُ الْحَمْدُ وَهُوَ عَلَى كُلِّ شَيْءٍ قَدِيرٌ <small>ذكر التوحيد</small></div>
+<div class="dua">اللَّهُمَّ صَلِّ وَسَلِّمْ عَلَى نَبِيِّنَا مُحَمَّدٍ <small>الصلاة على النبي ﷺ</small></div>
+<div class="dua">رَضِيتُ بِاللَّهِ رَبًّا، وَبِالْإِسْلَامِ دِينًا، وَبِمُحَمَّدٍ ﷺ نَبِيًّا <small>من أذكار الصباح والمساء</small></div>
+<div class="dua">حَسْبِيَ اللَّهُ لَا إِلَهَ إِلَّا هُوَ عَلَيْهِ تَوَكَّلْتُ وَهُوَ رَبُّ الْعَرْشِ الْعَظِيمِ <small>سورة التوبة: 129</small></div>
+</div>
+
+</main>
+
+<footer>
+🌸 اللهم اجعل هذا العمل خالصاً لوجهك الكريم 🌸
+<br>نور الجمعة © 2027
+</footer>
+
+<script>
+function show(id){
+document.querySelectorAll('main > div').forEach(x=>x.classList.add('hidden'));
+document.getElementById(id).classList.remove('hidden');
+window.scrollTo({top:0,behavior:'smooth'});
+}
+let fontSize=25;
+function changeFont(n){
+fontSize=Math.max(17,Math.min(40,fontSize+n));
+document.getElementById('quranText').style.fontSize=fontSize+'px';
+}
+async function loadQuran(){
+const status=document.getElementById('status');
+const output=document.getElementById('quranText');
+status.textContent='جاري تحميل السورة والتحقق من عدد الآيات...';
+output.innerHTML='';
+try{
+  const response=await fetch('https://api.alquran.cloud/v1/surah/18/quran-uthmani');
+  if(!response.ok) throw new Error('تعذر الاتصال بالمصدر');
+  const result=await response.json();
+  const verses=result.data && result.data.ayahs;
+  if(!verses || verses.length!==110) throw new Error('عدد الآيات غير مطابق');
+  const fragment=document.createDocumentFragment();
+  verses.forEach(verse=>{
+   const span=document.createElement('span');
+   span.className='ayah';
+   span.appendChild(document.createTextNode(verse.text+' '));
+   const number=document.createElement('span');
+   number.className='ayah-num';
+   number.textContent=verse.numberInSurah;
+   span.appendChild(number);
+   fragment.appendChild(span);
+  });
+  output.appendChild(fragment);
+  status.textContent='تم تحميل سورة الكهف كاملة بنجاح — 110 آيات ✓';
+}catch(error){
+  status.textContent='لم نتمكن من تحميل السورة. تحقق من الإنترنت وحاول مرة أخرى. لن نعرض نصاً غير موثوق.';
+}
+}
+const duas=[
+'اللهم اغفر لي وارحمني واهدني وعافني وارزقني.',
+'ربنا آتنا في الدنيا حسنة وفي الآخرة حسنة وقنا عذاب النار.',
+'رب اشرح لي صدري ويسر لي أمري.',
+'رب زدني علماً.',
+'اللهم إنك عفو تحب العفو فاعف عني.',
+'اللهم إني أسألك الهدى والتقى والعفاف والغنى.',
+'اللهم أعني على ذكرك وشكرك وحسن عبادتك.',
+'ربنا لا تزغ قلوبنا بعد إذ هديتنا وهب لنا من لدنك رحمة.',
+'رب إني لما أنزلت إلي من خير فقير.',
+'اللهم إني أسألك العفو والعافية في الدنيا والآخرة.',
+'اللهم إني أعوذ بك من الهم والحزن والعجز والكسل.',
+'اللهم ارزقني رزقاً حلالاً طيباً مباركاً فيه.',
+'اللهم أصلح لي ديني ودنياي وآخرتي.',
+'اللهم اجعل القرآن ربيع قلبي ونور صدري.',
+'ربنا هب لنا من أزواجنا وذرياتنا قرة أعين.',
+'اللهم اهدني وسددني.',
+'اللهم إني أسألك الجنة وأعوذ بك من النار.',
+'اللهم اغفر لوالدي وارحمهما كما ربياني صغيراً.',
+'ربنا اغفر لنا ولإخواننا الذين سبقونا بالإيمان.',
+'اللهم استر عوراتي وآمن روعاتي.',
+'اللهم إني أسألك علماً نافعاً ورزقاً طيباً وعملاً متقبلاً.',
+'يا مقلب القلوب ثبت قلبي على دينك.',
+'اللهم اجعلني من التوابين واجعلني من المتطهرين.',
+'اللهم إني أسألك حسن الخاتمة.',
+'اللهم ارزقني راحة البال وطمأنينة القلب.',
+'اللهم اكفني بحلالك عن حرامك وأغنني بفضلك عمن سواك.',
+'ربنا لا تحملنا ما لا طاقة لنا به واعف عنا واغفر لنا وارحمنا.',
+'اللهم اجبر خاطري جبراً أنت وليه.',
+'اللهم إني أعوذ بك من شر نفسي ومن شر كل دابة أنت آخذ بناصيتها.',
+'اللهم اجعل عملي صالحاً ولوجهك خالصاً.',
+'رب اغفر لي ولوالدي وللمؤمنين يوم يقوم الحساب.',
+'اللهم ارزقني صحبة صالحة تعينني على طاعتك.',
+'اللهم إني أسألك رحمة من عندك تهدي بها قلبي.',
+'اللهم بارك لي في وقتي وعملي ورزقي.',
+'اللهم إني أسألك الثبات في الأمر والعزيمة على الرشد.',
+'اللهم طهر قلبي من النفاق وعملي من الرياء.',
+'اللهم اجعلني من أهل القرآن الذين هم أهلك وخاصتك.',
+'ربنا أفرغ علينا صبراً وتوفنا مسلمين.',
+'اللهم اشف مرضانا ومرضى المسلمين.',
+'اللهم فرج هم المهمومين ونفس كرب المكروبين.',
+'اللهم اقض عنا الدين وأغننا من الفقر.',
+'اللهم اهد شباب المسلمين واحفظهم من الفتن.',
+'اللهم ارزقنا الإخلاص في القول والعمل.',
+'اللهم اجعل هذا اليوم خيراً وبركة.',
+'اللهم إني أسألك قلباً سليماً ولساناً صادقاً.',
+'اللهم اجعلني ممن رضيت عنهم وغفرت لهم.',
+'اللهم لا تكلني إلى نفسي طرفة عين.',
+'اللهم اجعل قبري روضة من رياض الجنة.',
+'اللهم أحسن عاقبتنا في الأمور كلها.',
+'ربنا تقبل منا إنك أنت السميع العليم.'
+];
+function renderDuas(list=duas){
+const box=document.getElementById('duaList');
+box.innerHTML='';
+list.forEach((dua,i)=>{
+  const div=document.createElement('div');
+  div.className='dua';
+  div.textContent=dua;
+  const small=document.createElement('small');
+  small.textContent='دعاء '+(duas.indexOf(dua)+1);
+  div.appendChild(small);
+  const button=document.createElement('button');
+  button.className='btn';
+  button.textContent='نسخ الدعاء';
+  button.onclick=()=>copyText(dua);
+  div.appendChild(button);
+  box.appendChild(div);
+});
+}
+function filterDuas(){
+const q=document.getElementById('duaSearch').value.trim();
+renderDuas(duas.filter(d=>d.includes(q)));
+}
+function copyText(text){
+if(navigator.clipboard && window.isSecureContext){
+  navigator.clipboard.writeText(text).then(()=>alert('تم نسخ الدعاء'));
+}else{
+  const area=document.createElement('textarea');
+  area.value=text;document.body.appendChild(area);
+  area.select();document.execCommand('copy');area.remove();
+  alert('تم النسخ');
+}
+}
+let count=0;
+function increment(){
+count++;
+document.getElementById('count').textContent=count;
+}
+function resetCount(){
+count=0;document.getElementById('count').textContent=count;
+}
+function setDhikr(value){
+document.getElementById('dhikr').textContent=value;
+count=0;document.getElementById('count').textContent=count;
+}
+renderDuas();
+loadQuran();
+</script>
+</body>
+</html>
